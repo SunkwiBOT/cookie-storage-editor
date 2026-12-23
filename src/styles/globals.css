@@ -1,0 +1,256 @@
+@import 'tailwindcss' source('../');
+@import 'tw-animate-css';
+@import '@fontsource-variable/inter';
+
+@custom-variant dark (&:is([data-theme='dark'] *));
+
+@custom-variant hover {
+  @media (hover: hover) {
+    &:hover:where(:not(:disabled)) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  --radius-*: initial;
+  --radius-sm: var(--corner);
+
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-field: var(--field);
+  --color-input: var(--input);
+  --color-hover: var(--hover);
+  --color-selected: var(--selected);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-emphasis: var(--primary-emphasis);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-destructive-hover: var(--destructive-hover);
+  --color-destructive-contrast: var(--destructive-contrast);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-foreground: var(--danger-foreground);
+  --color-success-emphasis: var(--success-emphasis);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-code-key: var(--code-key);
+  --color-code-string: var(--code-string);
+  --color-code-number: var(--code-number);
+  --color-code-boolean: var(--code-boolean);
+  --color-overlay: var(--overlay);
+
+  --shadow-floating: var(--floating-shadow);
+}
+
+:root {
+  color-scheme: light;
+  --corner: 4px;
+  --background: #f4f4f6;
+  --foreground: #18181b;
+  --card: #ffffff;
+  --popover: #ffffff;
+  --muted: #ededf1;
+  --muted-foreground: #5b5b66;
+  --border: #dedee3;
+  --border-strong: #c2c2cb;
+  --field: #ffffff;
+  --input: #85858f;
+  --hover: #f0f0f4;
+  --selected: #e3e3ea;
+  --primary: #f5a524;
+  --primary-hover: #ffb845;
+  --primary-active: #d98c0e;
+  --primary-foreground: #1c1200;
+  --primary-emphasis: #8a5600;
+  --ring: #8a5600;
+  --destructive: #d10400;
+  --destructive-hover: #b00300;
+  --destructive-contrast: #ffffff;
+  --danger: #ffe9e8;
+  --danger-hover: #ffd5d3;
+  --danger-foreground: #a80300;
+  --success-emphasis: #00804c;
+  --warning: #fff3d6;
+  --warning-foreground: #6e4a00;
+  --info: #e4f1ff;
+  --info-foreground: #0b4a86;
+  --code-key: #0b5cad;
+  --code-string: #1b6e35;
+  --code-number: #9a4a00;
+  --code-boolean: #a3195b;
+  --overlay: rgb(24 24 27 / 50%);
+  --floating-shadow: 0 16px 48px rgb(24 24 27 / 20%), 0 2px 8px rgb(24 24 27 / 12%);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #0e0e10;
+  --foreground: #efeff1;
+  --card: #18181b;
+  --popover: #1f1f23;
+  --muted: #26262c;
+  --muted-foreground: #b9b9c3;
+  --border: #2f2f35;
+  --border-strong: #45454f;
+  --field: #111114;
+  --input: #6f6f7b;
+  --hover: #26262c;
+  --selected: #303038;
+  --primary-emphasis: #f5a524;
+  --ring: #ffc05c;
+  --destructive: #eb0400;
+  --destructive-hover: #c70300;
+  --danger: #3a1414;
+  --danger-hover: #521818;
+  --danger-foreground: #ff9a98;
+  --success-emphasis: #00db84;
+  --warning: #33280f;
+  --warning-foreground: #ffd37a;
+  --info: #10263a;
+  --info-foreground: #9ccfff;
+  --code-key: #8cc8ff;
+  --code-string: #a5d6a7;
+  --code-number: #ffb86b;
+  --code-boolean: #ff9ecb;
+  --overlay: rgb(0 0 0 / 60%);
+  --floating-shadow: 0 16px 48px rgb(0 0 0 / 55%), 0 2px 8px rgb(0 0 0 / 40%);
+}
+
+/* ! The second mask keeps the scrollbar whole. `useEdgeFade` sets the lengths. */
+@utility edge-fade {
+  overflow-y: scroll;
+  mask:
+    linear-gradient(to bottom, transparent, #000 var(--edge-fade-top, 0px), #000 calc(100% - var(--edge-fade-bottom, 0px)), transparent),
+    linear-gradient(#000 0 0) right / var(--scrollbar-width, 0px) 100% no-repeat;
+}
+
+@utility edge-fade-x {
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask: linear-gradient(to right, transparent, #000 var(--edge-fade-left, 0px), #000 calc(100% - var(--edge-fade-right, 0px)), transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  /* ! Without the arrows of the system. Any `scrollbar-width` or `scrollbar-color` would turn these rules off. */
+  @supports selector(::-webkit-scrollbar) {
+    ::-webkit-scrollbar {
+      width: 11px;
+      height: 11px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      border: 3px solid transparent;
+      border-radius: 999px;
+      background: var(--border-strong) padding-box;
+
+      &:hover {
+        background-color: var(--input);
+      }
+    }
+  }
+
+  @supports not selector(::-webkit-scrollbar) {
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+  }
+
+  body {
+    margin: 0;
+    background: var(--card);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  b {
+    font-weight: 650;
+    color: var(--foreground);
+  }
+
+  [data-tinted] b {
+    color: inherit;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 40%, transparent);
+  }
+
+  button,
+  label:has(input),
+  summary {
+    cursor: pointer;
+  }
+
+  button {
+    user-select: none;
+  }
+
+  [aria-busy='true'] {
+    cursor: progress;
+  }
+
+  [data-copies] {
+    cursor: copy;
+  }
+
+  :is(button, input, textarea):disabled {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  [tabindex='-1']:not([role='tab']):focus-visible {
+    outline: none;
+  }
+}
+
+/* ! Outside any layer: Chrome gives extension pages its own body font and size, which beat every layered rule. */
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+/* ! Set on the body, not the root: the popup takes its size from it, 800 by 600 at most. */
+[data-surface='popup'] body {
+  width: 420px;
+  height: 580px;
+}
+
+[data-surface='popup'][data-layout='panes'] body {
+  width: 780px;
+}
+
+[data-surface]:not([data-surface='popup']) body,
+[data-surface]:not([data-surface='popup']) {
+  height: 100%;
+}
+
+#root {
+  height: 100%;
+}

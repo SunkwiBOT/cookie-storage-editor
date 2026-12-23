@@ -1,0 +1,36 @@
+export const LOCALE_NAMES = {
+  'bg': 'Български',
+  'cs': 'Čeština',
+  'da': 'Dansk',
+  'de': 'Deutsch',
+  'el': 'Ελληνικά',
+  'en-US': 'English',
+  'es-419': 'Español (Latinoamérica)',
+  'es-ES': 'Español (España)',
+  'fi': 'Suomi',
+  'fr': 'Français',
+  'hi': 'हिन्दी',
+  'hr': 'Hrvatski',
+  'hu': 'Magyar',
+  'it': 'Italiano',
+  'ja': '日本語',
+  'ko': '한국어',
+  'lt': 'Lietuvių',
+  'nl': 'Nederlands',
+  'no': 'Norsk',
+  'pl': 'Polski',
+  'pt-BR': 'Português (Brasil)',
+  'ro': 'Română',
+  'ru': 'Русский',
+  'sv-SE': 'Svenska',
+  'th': 'ไทย',
+  'tr': 'Türkçe',
+  'uk': 'Українська',
+  'vi': 'Tiếng Việt',
+  'zh-CN': '简体中文',
+  'zh-TW': '繁體中文',
+} as const;
+
+export type LocaleType = keyof typeof LOCALE_NAMES;
+
+export const BASE_LOCALE: LocaleType = 'en-US';
